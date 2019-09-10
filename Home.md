@@ -9,7 +9,7 @@
  
 ## SocketIO抽象模型
 SocketIO模型规定，一个服务端维护多个namespace，每个namespace有多个多个room，客户端连接是在room下的，一个客户端连接可以所属多个room，但只能所属一个namespace。客户端在创建链接时namespace确定，以后不能修改，但可以很灵活的加入或者离开room。
-![](https://tva1.sinaimg.cn/large/006y8mN6gy1g6u7ya15nbj30rq0m8t93.jpg)
+![](https://tva1.sinaimg.cn/large/006y8mN6gy1g6u922kb8rj30sh0m4gm0.jpg)
 
 ## SocketIO实现项目隔离
 根据上述SocketIO的抽象模型，一个连接只能属于一个namespace，可以利用namespace很容易的做到项目隔离。客户端创建链接时传入projectId，netty-socketio会自动维护好该连接所属项目。
